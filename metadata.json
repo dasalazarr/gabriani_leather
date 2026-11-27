@@ -1,0 +1,6 @@
+{
+  "name": "Gabriani Ecuador — Marroquinería Corporativa y Artesanal",
+  "description": "Producción artesanal a escala desde 2004 en Nayón, Ecuador. Cotiza pedidos corporativos a medida y descubre nuestra boutique en cuero genuino.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

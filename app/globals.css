@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-canvas: #F6F3EE;
+  --color-surface: #ECE7DF;
+  --color-surface-strong: #E2DBD0;
+  --color-hairline: #DCD5CA;
+  --color-obsidian: #141210;
+  --color-obsidian-soft: #1D1A17;
+  --color-ink: #1A1714;
+  --color-ink-muted: #5C544B;
+  --color-forest: #183328;
+  --color-forest-deep: #11241C;
+  --color-leather: #8C5A3C;
+  --color-saddle: #6B3E26;
+  --color-bronze: #B28A52;
+  --color-gold-matte: #CFA972;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F6F3EE;
+    color: #1A1714;
+  }
+
+  body {
+    background-color: #F6F3EE;
+    color: #1A1714;
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Base leather sheen for swatches */
+.leather-grain {
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.24) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 0);
+  background-size: 100% 100%, 9px 9px, 9px 9px;
+  background-position: 0 0, 0 0, 4.5px 4.5px;
+}
+
+/* 01. Full-Grain Pebble Natural Hide */
+.texture-pebble {
+  background-image:
+    linear-gradient(132deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(0, 0, 0, 0.30) 100%),
+    radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.09) 1px, transparent 1.6px),
+    radial-gradient(circle at 5px 5px, rgba(0, 0, 0, 0.18) 1.2px, transparent 2px),
+    radial-gradient(circle at 8px 3px, rgba(0, 0, 0, 0.11) 1px, transparent 1.8px);
+  background-size: 100% 100%, 7px 7px, 9px 9px, 11px 11px;
+}
+
+/* 02. Pull-Up Envejecido (Mottled Distressed Patina like El Rondador) */
+.texture-pullup {
+  background-image:
+    radial-gradient(ellipse at 24% 22%, rgba(255, 224, 185, 0.24) 0%, transparent 56%),
+    radial-gradient(ellipse at 78% 76%, rgba(0, 0, 0, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse at 64% 30%, rgba(255, 200, 145, 0.14) 0%, transparent 48%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.26) 100%),
+    repeating-linear-gradient(12deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 1px, transparent 1px, transparent 5px);
+}
+
+/* 03. Liso Ejecutivo Satinado (Smooth Fine-Pore Calfskin) */
+.texture-smooth {
+  background-image:
+    linear-gradient(122deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 32%, rgba(0, 0, 0, 0.08) 65%, rgba(0, 0, 0, 0.28) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.03) 0.7px, transparent 0);
+  background-size: 100% 100%, 5px 5px;
+}
+
+/* 04. Cuero Ecológico Arquitectónico (Fine Cross-Hatch Saffiano) */
+.texture-eco {
+  background-image:
+    linear-gradient(130deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.11) 0px, rgba(0, 0, 0, 0.11) 1px, transparent 1px, transparent 4px);
+}
+
+/* 05. Gamuza / Suede Interior Lining */
+.texture-suede {
+  background-image:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 0, 0, 0.18) 0%, transparent 60%),
+    radial-gradient(rgba(0, 0, 0, 0.10) 0.8px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.06) 0.8px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 4px 4px, 4px 4px;
+  background-position: 0 0, 0 0, 0 0, 2px 2px;
+}
+
+/* Subtle architectural grid for immersive studio stage */
+.studio-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 243, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 243, 238, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Clean print formatting for B2B Executive Proforma */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #1A1714 !important;
+  }
+
+  .print-proposal-only {
+    display: block !important;
+    box-shadow: none !important;
+    border: 1px solid #DCD5CA !important;
+  }
+}
