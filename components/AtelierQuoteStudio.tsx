@@ -161,6 +161,10 @@ export default function AtelierQuoteStudio() {
     () => resolveInitialPreset(searchParams.get('sector'), searchParams.get('pieza')),
     [searchParams]
   );
+  // Optional hand-off from the onboarding (/cotizador?estudio=1&marca=…&ciudad=…&cantidad=…)
+  const onboardingBrand = (searchParams.get('marca') ?? '').trim().slice(0, 40);
+  const onboardingCity = searchParams.get('ciudad') ?? '';
+  const onboardingQty = Number(searchParams.get('cantidad'));
 
   // Navigation & Stage State
   const [step, setStep] = useState<StudioStep>(1);
@@ -186,7 +190,9 @@ export default function AtelierQuoteStudio() {
   );
 
   // Branding & Logo Parameters
-  const [brandMark, setBrandMark] = useState('TU EMPRESA');
+  const [brandMark, setBrandMark] = useState(() =>
+    onboardingBrand ? onboardingBrand.toUpperCase() : 'TU EMPRESA'
+  );
   const [brandSubline, setBrandSubline] = useState('');
   const [uploadedLogoUrl, setUploadedLogoUrl] = useState<string | null>(null);
   const [uploadedLogoName, setUploadedLogoName] = useState<string | null>(null);
@@ -196,7 +202,11 @@ export default function AtelierQuoteStudio() {
 
   // Volume, Add-ons & Timeline
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
-  const [quantity, setQuantity] = useState<number>(() => initialPreset.quantity);
+  const [quantity, setQuantity] = useState<number>(() =>
+    Number.isFinite(onboardingQty) && onboardingQty > 0
+      ? Math.min(5000, Math.round(onboardingQty))
+      : initialPreset.quantity
+  );
   const [desiredDate, setDesiredDate] = useState<string>(() =>
     toIsoDate(addBusinessDays(new Date(), 18))
   );
@@ -204,10 +214,10 @@ export default function AtelierQuoteStudio() {
   // Executive Proforma Submission State
   const [contact, setContact] = useState<CorporateContactForm>({
     fullName: '',
-    company: '',
+    company: onboardingBrand,
     email: '',
     phone: '',
-    city: 'Quito',
+    city: (ECUADOR_CITIES as readonly string[]).includes(onboardingCity) ? onboardingCity : 'Quito',
     notes: '',
   });
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof CorporateContactForm, string>>>(
