@@ -53,9 +53,9 @@ export default function HeroSection() {
           </p>
 
           <h1 className="mt-5 font-serif text-[clamp(3rem,6.6vw,6rem)] font-normal leading-[0.97] tracking-[-0.015em] text-[#F6F3EE]">
-            No automatizamos el arte;
+            Maestria Artesanal;
             <span className="block italic font-light text-[#ECE7DF]">
-              estructuramos el taller.
+              Entra al mundo Gabriani.
             </span>
           </h1>
 
@@ -78,7 +78,7 @@ export default function HeroSection() {
               href="#boutique"
               className="inline-flex items-center gap-2 border-b border-[#F6F3EE]/45 pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#F6F3EE] whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-[#CFA972] hover:text-[#CFA972]"
             >
-              Explorar Boutique
+              Explorar Productos
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
