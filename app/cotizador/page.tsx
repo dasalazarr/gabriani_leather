@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import AtelierQuoteStudio from '@/components/AtelierQuoteStudio';
+import CotizadorEntry from '@/components/CotizadorEntry';
 
 export const metadata: Metadata = {
   title: 'Cotizador Inteligente — Gabriani Nayón, Ecuador',
@@ -14,7 +14,7 @@ function StudioLoadingFallback() {
       <div className="text-center">
         <p className="font-serif text-2xl tracking-[0.26em]">GABRIANI</p>
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#CFA972]">
-          Preparando taller interactivo...
+          Preparando tu cotización...
         </p>
       </div>
     </div>
@@ -24,7 +24,7 @@ function StudioLoadingFallback() {
 export default function CotizadorPage() {
   return (
     <Suspense fallback={<StudioLoadingFallback />}>
-      <AtelierQuoteStudio />
+      <CotizadorEntry />
     </Suspense>
   );
 }
