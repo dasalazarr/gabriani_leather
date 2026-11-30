@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react';
 const NAV_LINKS = [
   { href: '#corporativo', label: 'Corporativo', isRoute: false },
   { href: '/cotizador', label: 'Cotizador', isRoute: true },
-  { href: '#productos', label: 'Productos', isRoute: false },
+  { href: '#boutique', label: 'Productos', isRoute: false },
   { href: '#nosotros', label: 'Nosotros', isRoute: false },
 ];
 
